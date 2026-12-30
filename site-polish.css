@@ -127,66 +127,88 @@
     gap: 12px;
 }
 
-/* skills banner */
-.mk-skills {
+/* tools strip */
+.mk-tools {
     position: relative;
     z-index: 2;
-    padding: 36px 0;
+    padding: 34px 0 38px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(11, 1, 29, 0.6);
+    background: radial-gradient(60% 100% at 50% 0%, rgba(126, 61, 255, 0.08) 0%, rgba(126, 61, 255, 0) 100%), #0B011D;
     overflow: hidden;
 }
 
-.mk-skills-row {
+.mk-tools-kicker {
+    margin: 0 0 22px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(201, 179, 255, 0.8);
+}
+
+.mk-tools-row {
     display: flex;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
-.mk-skills-row + .mk-skills-row {
-    margin-top: 14px;
-}
-
-.mk-skills-row:hover .mk-skills-track {
+.mk-tools-row:hover .mk-tools-track {
     animation-play-state: paused;
 }
 
-.mk-skills-track {
+.mk-tools-track {
     display: flex;
     flex-shrink: 0;
-    gap: 12px;
-    padding: 0 6px;
+    gap: 14px;
+    padding: 0 7px;
     margin: 0;
     list-style: none;
-    animation: mk-skills-scroll 60s linear infinite;
+    animation: mk-tools-scroll 48s linear infinite;
 }
 
-.mk-skills-row-reverse .mk-skills-track {
-    animation-direction: reverse;
-    animation-duration: 75s;
-}
-
-.mk-skills-track li {
-    padding: 10px 20px;
+.mk-tools-track li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px 8px 8px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 999px;
-    color: rgba(255, 255, 255, 0.75);
+    background: radial-gradient(57.38% 100% at 50% 0%, rgba(168, 128, 255, 0.12) 0%, rgba(168, 128, 255, 0) 100%), rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 4px 2px rgba(168, 128, 255, 0.1);
+    color: rgba(255, 255, 255, 0.85);
     font-family: 'Inter', sans-serif;
     font-size: 14px;
+    font-weight: 500;
     white-space: nowrap;
-    background: rgba(255, 255, 255, 0.03);
-    transition: border-color .25s ease, color .25s ease, background-color .25s ease;
+    transition: border-color .25s ease, transform .25s ease;
 }
 
-.mk-skills-track li:hover {
-    border-color: #c9b3ff;
-    color: #ffffff;
-    background: rgba(126, 61, 255, 0.16);
+.mk-tools-track li:hover {
+    border-color: rgba(201, 179, 255, 0.6);
+    transform: translateY(-2px);
 }
 
-@keyframes mk-skills-scroll {
+.mk-tool-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.mk-tool-icon img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+@keyframes mk-tools-scroll {
     from {
         transform: translateX(0);
     }
@@ -196,16 +218,34 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .mk-skills-track {
-        animation: none;
-        flex-wrap: wrap;
+@media (max-width: 767px) {
+    .mk-tools {
+        padding: 26px 0 30px;
     }
 
-    .mk-skills-track[aria-hidden="true"] {
+    .mk-tools-kicker {
+        margin-bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mk-tools-row {
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding: 0 16px;
+    }
+
+    .mk-tools-track {
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .mk-tools-track[aria-hidden="true"] {
         display: none;
     }
 }
+
 
 .mk-value-row {
     display: inline-flex;
