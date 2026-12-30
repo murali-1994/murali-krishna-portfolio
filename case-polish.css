@@ -1,0 +1,65 @@
+.mk-case-top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 60px;
+    background: rgba(11, 1, 29, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.mk-case-top a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.mk-case-top a:hover,
+.mk-case-top a:focus-visible {
+    color: #c9b3ff;
+}
+
+.mk-case-arrow {
+    display: inline-block;
+    margin-right: 6px;
+    transition: transform .2s ease;
+}
+
+.mk-case-home:hover .mk-case-arrow {
+    transform: translateX(-3px);
+}
+
+.mk-case-kicker {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #c9b3ff;
+}
+
+.mk-case-next {
+    font-weight: 500 !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+body {
+    background-color: #0B011D !important;
+}
+
+@media (max-width: 768px) {
+    .mk-case-top {
+        padding: 12px 20px;
+    }
+
+    .mk-case-kicker {
+        display: none;
+    }
+}
