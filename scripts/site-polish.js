@@ -1,13 +1,30 @@
 (function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.querySelectorAll('.work-grid .project-name-top').forEach(function (top) {
-        if (top.querySelector('.mk-view')) return;
+    document.querySelectorAll('#work .work-grid .project-name-div').forEach(function (box) {
+        if (box.querySelector('.mk-view')) return;
         var tag = document.createElement('span');
         tag.className = 'mk-view';
         tag.textContent = 'View case study';
-        top.appendChild(tag);
+        box.appendChild(tag);
     });
+
+    var profileToggle = document.querySelector('.mk-profile-toggle');
+    var profile = document.getElementById('mk-profile');
+    if (profileToggle && profile) {
+        profile.removeAttribute('hidden');
+        profileToggle.addEventListener('click', function () {
+            var open = profile.classList.toggle('is-open');
+            profileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            profileToggle.querySelector('.mk-profile-label').textContent = open ? 'Show less' : 'My professional profile';
+            if (open) {
+                setTimeout(function () {
+                    var top = profile.getBoundingClientRect().top;
+                    if (top > window.innerHeight * 0.6) profile.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 250);
+            }
+        });
+    }
 
     document.querySelectorAll('.mk-copy').forEach(function (btn) {
         btn.addEventListener('click', function () {
