@@ -30,6 +30,11 @@
     var chars = title.querySelectorAll('.mk-char');
     var greet = hero.querySelector('.mk-hero-greet');
     var copy = hero.querySelector('.mk-hero-text');
+    var roleLine = hero.querySelector('.mk-hero-role');
+    var role = hero.querySelector('.mk-role');
+    var comet = heroRoot && heroRoot.querySelector('.mk-comet');
+    var pillRows = heroRoot ? heroRoot.querySelectorAll('.hero-pills') : [];
+    var ROLES = ['Senior Product Designer', 'UX/UI Designer', 'Product Problem Solver'];
 
     if (heroRoot) heroRoot.classList.add('mk-hero-pending');
 
@@ -42,16 +47,57 @@
         return;
     }
 
+    var roleIndex = 0;
+    function rotateRole() {
+        if (!role) return;
+        gsap.to(role, {
+            yPercent: -110, opacity: 0, duration: 0.45, ease: 'power2.in', onComplete: function () {
+                roleIndex = (roleIndex + 1) % ROLES.length;
+                role.textContent = ROLES[roleIndex];
+                gsap.fromTo(role, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power3.out' });
+            }
+        });
+    }
+
+    function shootComet() {
+        if (!comet || !heroRoot || document.hidden) return schedule();
+        var rect = heroRoot.getBoundingClientRect();
+        var startX = rect.width * (0.35 + Math.random() * 0.55);
+        var startY = rect.height * (0.05 + Math.random() * 0.3);
+        var travel = 420 + Math.random() * 300;
+        gsap.set(comet, { x: startX, y: startY, opacity: 0, scaleX: 0.3 });
+        gsap.timeline({ onComplete: schedule })
+            .to(comet, { opacity: 1, scaleX: 1, duration: 0.25, ease: 'power1.out' })
+            .to(comet, { x: startX - travel * 0.87, y: startY + travel * 0.5, duration: 1.1, ease: 'power2.in' }, 0)
+            .to(comet, { opacity: 0, duration: 0.35 }, 0.9);
+    }
+    function schedule() {
+        setTimeout(shootComet, 6000 + Math.random() * 5000);
+    }
+
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' }, paused: true });
     tl.add(function () { if (heroRoot) heroRoot.classList.add('mk-hero-live'); }, 0);
     tl.to(greet, { opacity: 1, y: 0, duration: 0.8 }, 0.1);
     tl.to(chars, { y: 0, duration: 1.1, stagger: 0.04, ease: 'power4.out' }, 0.3);
-    tl.to(copy, { opacity: 1, y: 0, duration: 0.9 }, 0.9);
+    tl.to(roleLine, { opacity: 1, y: 0, duration: 0.8 }, 0.85);
+    tl.to(copy, { opacity: 1, y: 0, duration: 0.9 }, 1.0);
     tl.to(pills, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, clearProps: 'opacity,transform' }, 1.1);
     tl.add(function () {
         hero.classList.add('mk-ready');
         if (heroRoot) heroRoot.classList.remove('mk-hero-pending');
+        setInterval(rotateRole, 3200);
+        schedule();
+        setupScrollOut();
     });
+
+    function setupScrollOut() {
+        if (!heroRoot || typeof ScrollTrigger === 'undefined') return;
+        gsap.registerPlugin(ScrollTrigger);
+        var trigger = { trigger: heroRoot, start: 'top top', end: '70% top', scrub: 0.6 };
+        gsap.to(hero, { yPercent: -18, scale: 0.94, opacity: 0, ease: 'none', scrollTrigger: trigger });
+        gsap.to(pillRows, { y: 60, opacity: 0, ease: 'none', scrollTrigger: trigger });
+        gsap.to(auroras, { y: -160, opacity: 0.35, ease: 'none', scrollTrigger: trigger });
+    }
 
     var glass = document.getElementById('glass');
     var started = false;

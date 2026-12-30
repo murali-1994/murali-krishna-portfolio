@@ -2271,6 +2271,7 @@ business goals, and scalable product solutions." property="twitter:description" 
                     <div class="hero-bg">
                         <div class="mk-aurora mk-aurora-1" aria-hidden="true"></div>
                         <div class="mk-aurora mk-aurora-2" aria-hidden="true"></div>
+                        <span class="mk-comet" aria-hidden="true"></span>
                         <div class="hero-bg-css w-embed">
                             <style>
                                 .hero-bg {
@@ -2288,6 +2289,9 @@ business goals, and scalable product solutions." property="twitter:description" 
                         <h1 class="mk-hero-title"
                             style="font-family: 'Inter', sans-serif; font-size: clamp(48px, 8vw, 92px); font-weight: 600; margin: 0; line-height: 1.1; letter-spacing: -0.02em;">
                             I’M Murali Krishna</h1>
+                        <p class="mk-hero-role" aria-live="polite">
+                            <span class="mk-role-mask"><span class="mk-role">Senior Product Designer</span></span>
+                        </p>
                         <!-- <h2
                             style="font-family: 'Inter', sans-serif; font-size: clamp(18px, 3vw, 26px); font-weight: 300; margin: 0; line-height: 1.4; max-width: 800px;">
                             Designing Intuitive, Impactful Digital Experiences</h2> -->
@@ -4330,8 +4334,19 @@ business goals, and scalable product solutions." property="twitter:description" 
             fullScreen: false,
             pauseOnOutsideViewport: true,
             detectRetina: true,
-            fpsLimit: 20,
+            fpsLimit: 30,
+            interactivity: {
+                detectsOn: "window",
+                events: {
+                    onHover: { enable: true, mode: "grab" },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 150, links: { opacity: 0.35, color: "#c9b3ff" } }
+                }
+            },
             particles: {
+                links: { enable: false },
                 move: {
                     direction: 'none',
                     enable: true,
@@ -4412,6 +4427,7 @@ business goals, and scalable product solutions." property="twitter:description" 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.1.2/js/ion.rangeSlider.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/ScrollTrigger.min.js"></script>
     <script src="scripts/hero-motion.js" defer></script>
 
     <script>
