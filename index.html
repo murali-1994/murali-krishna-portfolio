@@ -1465,8 +1465,11 @@ business goals, and scalable product solutions." property="twitter:description" 
             n.className += t + "js", ("ontouchstart" in o || o.DocumentTouch && c instanceof DocumentTouch) && (n.className += t + "touch")
         }(window, document);
     </script>
-    <link href="assets/hero.png" rel="shortcut icon" type="image/x-icon" />
-    <link href="assets/hero.png" rel="apple-touch-icon" />
+    <link href="assets/favicon-64.png" rel="icon" type="image/png" sizes="64x64" />
+    <link href="assets/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-LTJCYCZE6F"></script>
     <script type="text/javascript">
         window.dataLayer = window.dataLayer || [];
@@ -1478,13 +1481,6 @@ business goals, and scalable product solutions." property="twitter:description" 
         gtag('set', 'developer_id.dZGVlNj', true);
         gtag('config', 'G-LTJCYCZE6F');
     </script>
-    <link rel="stylesheet" type="text/css"
-        href="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.1.2/css/ion.rangeSlider.min.css">
-    <link rel="stylesheet" type="text/css"
-        href="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.1.2/css/ion.rangeSlider.skinFlat.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.0/codemirror.min.css"
-        integrity="sha512-xIf9AdJauwKIVtrVRZ0i4nHP61Ogx9fSRAkCLecmE2dL/U8ioWpDvFCAy4dcfecN72HHB9+7FfQj3aiO68aaaw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <style>
         *:focus {
@@ -4114,7 +4110,7 @@ business goals, and scalable product solutions." property="twitter:description" 
                                 <a href="./sketches/index.html" style="text-decoration: none;">
 
                                     <div class="card">
-                                        <div class="project-thumbnail"><img src="assets/sketches/sketchbook-cover.png"
+                                        <div class="project-thumbnail"><img src="assets/sketches/sketchbook-cover.webp"
                                                 alt="" class="thumbnail-img" / loading="lazy" decoding="async"></div>
                                         <div class="project-name-div">
                                             <div class="project-name-top">
@@ -4133,7 +4129,7 @@ business goals, and scalable product solutions." property="twitter:description" 
                                 <a href="./photography/index.html" style="text-decoration: none;">
 
                                     <div class="card">
-                                        <div class="project-thumbnail"><img src="assets/sketches/photography-cover.png"
+                                        <div class="project-thumbnail"><img src="assets/sketches/photography-cover.webp"
                                                 alt="" class="thumbnail-img" / loading="lazy" decoding="async"></div>
                                         <div class="project-name-div">
                                             <div class="project-name-top">
@@ -4229,7 +4225,7 @@ business goals, and scalable product solutions." property="twitter:description" 
         integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
     <script src="assets/5a9ef26a_webflow.de2c4879c.js" type="text/javascript"></script>
     <!--[if lte IE 9]><script src="//cdnjs.cloudflare.com/ajax/libs/placeholders/3.0.2/placeholders.min.js"></script><![endif]-->
-    <script src="assets/ca394d86_tsparticles@2.7.1"></script>
+    <script src="assets/ca394d86_tsparticles@2.7.1" defer></script>
     <script>
         (function () {
             var glass = document.getElementById('glass');
@@ -4262,7 +4258,7 @@ business goals, and scalable product solutions." property="twitter:description" 
 
 
 
-        tsParticles.load("tsparticles", {
+        document.addEventListener("DOMContentLoaded", function () { if (!window.tsParticles) return; tsParticles.load("tsparticles", {
             fullScreen: false,
             pauseOnOutsideViewport: true,
             detectRetina: true,
@@ -4306,7 +4302,7 @@ business goals, and scalable product solutions." property="twitter:description" 
                     value: 100,
                 },
             },
-        });
+        }); });
 
         // Adds overflow hidden to the body prevent page scrolling when popup is open
         $('.popup-toggle').on('click', function () {
@@ -4356,8 +4352,6 @@ business goals, and scalable product solutions." property="twitter:description" 
             }
         });
     </script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.1.2/js/ion.rangeSlider.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/ScrollTrigger.min.js"></script>
     <script src="scripts/hero-motion.js" defer></script>
@@ -4394,36 +4388,8 @@ business goals, and scalable product solutions." property="twitter:description" 
             );
         });
 
-        $("#myRange").on("mousemove input change", function () {
-            let rangeValue = $(this).val();
-            tl.progress(rangeValue);
-        });
-        $("#range_price").ionRangeSlider({
-            grid: true,
-            min: 0,
-            max: 30000,
-            from: 5000,
-            from_min: 5000,
-            prefix: "£",
-            hide_min_max: true,
-            decorate_both: true,
-            force_edges: true,
-            step: 500
-        });
-        $("#range_date").ionRangeSlider({
-            grid: true,
-            min: 0,
-            max: 18,
-            from_min: 0,
-            from: 0,
-            postfix: " month(s)",
-            hide_min_max: true,
-            force_edges: true,
-            step: 0.5
-        });
-
-
-        document.getElementById("cards").onmousemove = (e) => {
+        var cardsGrid = document.getElementById("cards");
+        if (cardsGrid) cardsGrid.onmousemove = (e) => {
             for (const card of document.getElementsByClassName("grid-card")) {
                 const rect = card.getBoundingClientRect(),
                     x = e.clientX - rect.left,
