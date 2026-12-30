@@ -14,10 +14,8 @@
             var value = btn.getAttribute('data-copy') || '';
             if (!navigator.clipboard) return;
             navigator.clipboard.writeText(value).then(function () {
-                var label = btn.textContent;
-                btn.textContent = 'Copied';
                 btn.classList.add('is-copied');
-                setTimeout(function () { btn.textContent = label; btn.classList.remove('is-copied'); }, 1600);
+                setTimeout(function () { btn.classList.remove('is-copied'); }, 1600);
             });
         });
     });
